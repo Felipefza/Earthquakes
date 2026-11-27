@@ -1,0 +1,248 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Sismos</title>
+        <meta name="description" content="Sismos">
+
+        <!-- LEAFLET MAP -->
+        <link rel="stylesheet" href="{% static 'css/leaflet.css' %}">
+        <script type="importmap">
+        {
+            "imports": {
+                "leaflet": "{% static 'js/leaflet.js' %}"
+            }
+        }
+        </script>
+
+        <!-- BOOTSTRAP v6.0 -->
+        <link   rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+        <script type="module"     src="{% static 'js/bootstrap.js'   %}"></script>
+
+        <!-- BOOTSTRAP ICONS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    </head>
+
+    <body>
+        <main class="container">
+            <div class="container d-flex mt-12">
+
+                <i class="text-4xl bi bi-exclamation-triangle"></i>
+
+                <div class="container">
+                    <p class="text-4xl"><b>Ultimo Sismo</b></p>
+                    <p id="place" class="text-xl">
+                        <i class="bi bi-geo-alt"></i>
+                        {{ last_earthquake.data.place }}
+                    </p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="container-fluid d-flex flex-wrap gap-5 justify-content-center mt-12">
+                <div class="d-flex flex-wrap gap-5 w-50 justify-content-center">
+                    <div class="card card-row bg-3" style="min-width: 15rem; max-width: 16rem; min-height: 7rem; max-height: 8rem;">
+                        <i class="bi bi-calendar-date fs-4xl ms-5 mt-3"></i>
+
+                        <div class="card-body">
+                            <p class="card-title"><b>Fecha</b></p>
+                            <p class="text-md card-text"><b>{{ last_earthquake.data.date }}</b></p>
+                        </div>
+                    </div>
+
+                    <div class="card card-row bg-3" style="min-width: 15rem; max-width: 16rem; min-height: 7rem; max-height: 8rem;">
+                        <i class="bi bi-clock fs-4xl ms-5 mt-3"></i>
+
+                        <div class="card-body">
+                            <p class="card-title"><b>Hora</b></p>
+                            <p class="text-md card-text"><b>{{ last_earthquake.data.hour }}</b></p>
+                        </div>
+                    </div>
+
+                    <div class="card card-row bg-3" style="min-width: 15rem; max-width: 16rem; min-height: 7rem; max-height: 8rem;">
+                        <i class="bi bi-activity fs-4xl ms-5 mt-3"></i>
+
+                        <div class="card-body">
+                            <p class="card-title"><b>Magnitud</b></p>
+                            <p class="text-md card-text"><b>{{ last_earthquake.data.magnitude }}</b></p>
+                        </div>
+                    </div>
+
+                    <div class="card card-row bg-3" style="min-width: 15rem; max-width: 16rem; min-height: 7rem; max-height: 8rem;">
+                        <i class="bi bi-arrow-bar-down fs-4xl ms-5 mt-3"></i>
+
+                        <div class="card-body">
+                            <p class="card-title"><b>Profundidad</b></p>
+                            <p class="text-md card-text"><b>{{ last_earthquake.data.depth }}</b></p>
+                        </div>
+                    </div>
+
+                    <div class="card card-row bg-3" style="min-width: 15rem; max-width: 16rem; min-height: 7rem; max-height: 8rem;">
+                        <i class="bi bi-globe-americas fs-4xl ms-5 mt-3"></i>
+
+                        <div class="card-body">
+                            <p class="card-title"><b>Latitud</b></p>
+                            <p class="text-md card-text"><b>{{ last_earthquake.data.latitude }}</b></p>
+                        </div>
+                    </div>
+
+                    <div class="card card-row bg-3" style="min-width: 15rem; max-width: 16rem; min-height: 7rem; max-height: 8rem;">
+                        <i class="bi bi-globe-americas fs-4xl ms-5 mt-3"></i>
+
+                        <div class="card-body">
+                            <p class="card-title"><b>Longitud</b></p>
+                            <p class="text-md card-text"><b>{{ last_earthquake.data.longitude }}</b></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="map" class="container" style="height: 100vh; width: 100%; min-height: 10rem; max-height: 30rem; max-width: 40rem; min-width: 10rem"></div>
+            </div>
+        </main>
+
+
+
+        <section class="container">
+            <div class="container d-flex mt-12">
+
+                <i class="text-2xl bi bi-clock-history"></i>
+
+                <div class="container">
+                    <p class="text-2xl"><b>Historial</b></p>
+                </div>
+            </div>
+
+            <hr>
+
+            <table class="table table-striped table-hover mt-12">
+                <thead>
+                    <tr>
+                        <th scope="col">
+                            <i class="bi bi-geo-alt"></i>
+                            Lugar
+                        </th>
+                        <th scope="col">
+                            <i class="bi bi-calendar-date"></i>
+                            Fecha
+                        </th>
+                        <th scope="col">
+                            <i class="bi bi-clock"></i>
+                            Hora
+                        </th>
+                        <th scope="col">
+                            <i class="bi bi-activity"></i>
+                            Magnitud
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in recent_earthquakes.data %}
+                    <tr class="historial{{ forloop.counter0 }}" style="cursor: pointer;">
+                        <td>            {{ item.place      }}</td>
+                        <td>            {{ item.date       }}</td>
+                        <td>            {{ item.hour       }}</td>
+                        <td>            {{ item.magnitude  }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <script type="module">
+            import { LeafletMap, TileLayer, Marker, CircleMarker } from 'leaflet';
+
+            const map = new LeafletMap('map').setView(
+                [
+                    {{ last_earthquake.data.latitude  }},
+                    {{ last_earthquake.data.longitude }}
+                ],
+                6
+            );
+
+            new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+
+            const lastEarthquake = new CircleMarker(
+                [
+                    {{ last_earthquake.data.latitude  }},
+                    {{ last_earthquake.data.longitude }}
+                ],
+                {
+                color: 'red',
+                fillColor: '#f03',
+                fillOpacity: 0.5,
+                radius: 15
+            }).addTo(map);
+
+
+            lastEarthquake.bindPopup(
+                "Lugar:       {{ last_earthquake.data.place     }} </br>" +
+                "Fecha:       {{ last_earthquake.data.date      }} </br>" +
+                "Hora:        {{ last_earthquake.data.hour      }} </br>" +
+                "Magnitud:    {{ last_earthquake.data.magnitude }} </br>" +
+                "Profundidad: {{ last_earthquake.data.depth     }}      "
+            );
+
+            lastEarthquake.openPopup();
+
+            {% for item in recent_earthquakes.data %}
+                let recentEarthquake{{ forloop.counter0 }} = new CircleMarker(
+                    [
+                        {{ item.latitude  }},
+                        {{ item.longitude }}
+                    ],
+                    {
+                    color: 'red',
+                    fillColor: '#f03',
+                    fillOpacity: 0.5,
+                    radius: 15
+                }).addTo(map);
+
+                recentEarthquake{{ forloop.counter0 }}.bindPopup(
+                    "Lugar:       {{ item.place     }} </br>" +
+                    "Fecha:       {{ item.date      }} </br>" +
+                    "Hora:        {{ item.hour      }} </br>" +
+                    "Magnitud:    {{ item.magnitude }} </br>" +
+                    "Profundidad: {{ item.depth     }}      "
+                );
+
+
+                const trElement{{ forloop.counter0 }} = document.getElementsByClassName("historial{{ forloop.counter0 }}")[0];
+
+                trElement{{ forloop.counter0 }}.addEventListener(
+                    'click',
+                    focusMap,
+                    false
+                );
+
+                trElement{{ forloop.counter0 }}.lat          = {{ item.latitude  }}
+                trElement{{ forloop.counter0 }}.lon          = {{ item.longitude }}
+                trElement{{ forloop.counter0 }}.circleMarker = recentEarthquake{{ forloop.counter0 }}
+
+
+            {% endfor %}
+
+
+            function focusMap(event) {
+                map.setView(
+                    [
+                        event.currentTarget.lat,
+                        event.currentTarget.lon
+                    ],
+                    6
+                );
+
+                event.currentTarget.circleMarker.openPopup();
+            }
+
+        </script>
+    </body>
+</html>

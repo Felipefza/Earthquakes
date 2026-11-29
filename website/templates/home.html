@@ -155,9 +155,9 @@
         </section>
 
         <script type="module">
-            import { LeafletMap, TileLayer, Marker, CircleMarker } from 'leaflet';
+            import { LeafletMap, TileLayer, Marker, CircleMarker } from "leaflet";
 
-            const map = new LeafletMap('map').setView(
+            const map = new LeafletMap("map").setView(
                 [
                     {{ last_earthquake.data.latitude  }},
                     {{ last_earthquake.data.longitude }}
@@ -165,9 +165,11 @@
                 6
             );
 
-            new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            const mapElement = document.getElementById("map");
+
+            new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
                 maxZoom: 19,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a>"
             }).addTo(map);
 
             const lastEarthquake = new CircleMarker(
@@ -241,6 +243,7 @@
                 );
 
                 event.currentTarget.circleMarker.openPopup();
+                window.location.href = "#map";
             }
 
         </script>

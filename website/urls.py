@@ -16,9 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from django.views.generic.base import RedirectView
 
 from .views import home
 
 urlpatterns = [
     path(route="", view=home, name="home"),
+    path(route="favicon.ico", view=RedirectView.as_view(url="/static/images/favicon.ico")),
 ]

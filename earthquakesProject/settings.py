@@ -21,8 +21,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-# SECRET_KEY = 'django-insecure-iemgss*!c@x7gg_k9p#bf3a12z%ni-$1jt&(7w!rylpsm!w#n4'
-SECRET_KEY = os.environ.get("SECRET_KEY")
+SECRET_KEY = '6526b111-4fa3-43ee-b501-eaf3fa5b3d62&93719083-9f29-4429-9caf-73ed15127d1e'
+# SECRET_KEY = os.environ.get("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG = True
@@ -135,9 +135,16 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# MAILERS = {
+#     'default': {
+#         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+#     },
+# }
 
+# CHECK LIST DEPLOY
+SECURE_HSTS_SECONDS            = True
+SECURE_HSTS_PRELOAD            = True
+SECURE_SSL_REDIRECT            = True
+SESSION_COOKIE_SECURE          = True
+CSRF_COOKIE_SECURE             = True
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
